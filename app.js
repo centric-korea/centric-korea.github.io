@@ -13,7 +13,7 @@ function card(r,latest){
 function show(id){
   const p=PRODUCTS.find(x=>x.id===id)||PRODUCTS[0];
   tabs.innerHTML=PRODUCTS.map(x=>`<button class="tab${x.id===p.id?' on':''}" data-id="${x.id}">${esc(x.name)}</button>`).join('');
-  view.innerHTML=`<div class="prod"><h2>${esc(p.full)}</h2><a class="btn folder" href="${esc(FOLDER.url)}" target="_blank" rel="noopener">${esc(FOLDER.name)}</a></div>`+(()=>{const first=p.releases.findIndex(r=>!r.pending);return p.releases.map((r,i)=>card(r,i===first));})().join('');
+  view.innerHTML=`<div class="prod"><h2>${esc(p.full)}</h2>${p.folder?`<a class="btn folder" href="${esc(p.folder.url)}" target="_blank" rel="noopener">${esc(p.folder.name)}</a>`:''}</div>`+(()=>{const first=p.releases.findIndex(r=>!r.pending);return p.releases.map((r,i)=>card(r,i===first));})().join('');
   tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id;});
 }
 const route=()=>show(location.hash.slice(1));

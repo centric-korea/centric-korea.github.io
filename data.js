@@ -1,7 +1,5 @@
 // 릴리즈 정보는 이 파일만 수정하면 됩니다. 최신 버전을 배열 맨 앞에 추가하세요.
 // files: PDF는 files/ 폴더에 넣고 경로를 적습니다. 큰 설치 파일은 SharePoint 등의 링크를 적습니다.
-// 설치 파일·문서가 모여 있는 SharePoint 폴더 (사내 로그인 필요)
-const FOLDER = {name: "설치 파일·문서 폴더 (SharePoint)", url: "https://centricsoftware.sharepoint.com/:f:/s/CentricProductDelivery/cgqkFVBzr1PeRqwO-IlnR98hEgUDkvfrmkRkHYpBysaYV5GvwA"};
 const PRODUCTS = [
   {
     id: "smb", name: "SMB", full: "Centric PLM SMB",
@@ -24,6 +22,8 @@ const PRODUCTS = [
   },
   {
     id: "plmc", name: "PLM Connect", full: "Centric PLM Connect (PLMC)",
+    // folder: 제품 탭 상단에 표시되는 SharePoint 폴더 버튼 (없으면 버튼 숨김)
+    folder: {name: "설치 파일·문서 폴더 (SharePoint)", url: "https://centricsoftware.sharepoint.com/:f:/s/CentricProductDelivery/cgqkFVBzr1PeRqwO-IlnR98hEgUDkvfrmkRkHYpBysaYV5GvwA"},
     releases: [{
       version: "9.0", pending: true, date: "", kind: "상세 노트 준비 중",
       summary: "PLMC 9.0 기능 소개 자료(Brown Bag Session)와 문서 작업 현황은 아래 Confluence 원문에서 확인할 수 있습니다. 한국어 릴리즈 노트는 준비되는 대로 이 카드에 추가됩니다.",

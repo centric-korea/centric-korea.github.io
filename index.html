@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>릴리즈 확인 및 파일 다운로드</title>
+<meta name="claude:search" content="A simple product portal page with sections for announcements, release notes and a file download list. Meant for users to read news and version changes and grab PDFs or installers. Clean light layout with a dark blue header, mobile friendly.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <img class="logo" src="assets/centric-logo-white.png" alt="Centric Software">
+    <nav>
+      <a href="#notices">공지사항</a>
+      <a href="#releases">릴리즈 노트</a>
+      <a href="#downloads">다운로드</a>
+    </nav>
+  </div>
+</header>
+<div class="hero"><div><h1>릴리즈 확인 및 파일 다운로드</h1></div></div>
+<main>
+  <section id="notices">
+    <h2>공지사항</h2>
+    <div id="notice-list"></div>
+  </section>
+  <section id="releases">
+    <h2>릴리즈 노트</h2>
+    <div id="release-list"></div>
+  </section>
+  <section id="downloads">
+    <h2>다운로드</h2>
+    <ul id="download-list" class="files"></ul>
+  </section>
+</main>
+<footer>© 2026 Centric Software, Inc. – Confidential and proprietary. Do not copy or distribute.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

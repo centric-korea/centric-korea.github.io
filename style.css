@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+:root{--black:#000;--white:#fff;--blue:#2186f4;--dark:#00205b;--royal:#001489;--corn:#abcae9}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Open Sans",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--black);background:var(--white);line-height:1.6}
+header{background:var(--dark);color:var(--white);padding:18px 24px}
+.bar{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{height:22px;width:auto;display:block}
+nav a{color:var(--white);margin-left:20px;text-decoration:none;font-weight:600}
+nav a:hover{color:var(--corn)}
+.hero{background:var(--dark);color:var(--white);padding:8px 24px 36px}
+.hero div{max-width:900px;margin:0 auto}
+.hero h1{margin:0;font-size:1.9rem;font-weight:700}
+main{max-width:900px;margin:32px auto;padding:0 20px}
+section{margin-bottom:40px}
+h2{margin:0 0 8px;font-weight:700;color:var(--dark);border-bottom:3px solid var(--blue);padding-bottom:8px;display:inline-block}
+.item{padding:14px 0;border-bottom:1px solid var(--corn)}
+.item:last-child{border:0}
+.item h3{margin:0 0 4px;font-size:1.05rem;font-weight:600}
+.item p{margin:6px 0 0}
+.date{color:#555;font-size:.85rem}
+.tag{display:inline-block;background:var(--corn);color:var(--black);border-radius:4px;padding:0 8px;font-size:.9rem;font-weight:700}
+ul{padding-left:20px;margin:6px 0}
+.files{list-style:none;padding:0}
+.files li{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--corn);gap:12px}
+.files li:last-child{border:0}
+.btn{background:var(--blue);color:var(--black);font-weight:600;padding:8px 16px;border-radius:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--dark);color:var(--white)}
+.size{color:#555;font-size:.85rem}
+footer{background:var(--black);color:var(--white);text-align:center;font-size:.8rem;padding:20px}

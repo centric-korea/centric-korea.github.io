@@ -1,5 +1,7 @@
 // 릴리즈 정보는 이 파일만 수정하면 됩니다. 최신 버전을 배열 맨 앞에 추가하세요.
 // files: PDF는 files/ 폴더에 넣고 경로를 적습니다. 큰 설치 파일은 SharePoint 등의 링크를 적습니다.
+// 설치 파일·문서가 모여 있는 SharePoint 폴더 (사내 로그인 필요)
+const FOLDER = {name: "설치 파일·문서 폴더 (SharePoint)", url: "https://centricsoftware.sharepoint.com/:f:/s/CentricProductDelivery/cgqkFVBzr1PeRqwO-IlnR98hEgUDkvfrmkRkHYpBysaYV5GvwA"};
 const PRODUCTS = [
   {
     id: "smb", name: "SMB", full: "Centric PLM SMB",
@@ -14,6 +16,7 @@ const PRODUCTS = [
         "글로벌 내 대화 패널, 프로젝트·라인아이템 대화",
         "모바일: 프린트 디자인, 알림, 스타일·자재·셰이프 생성"
       ],
+      links: [{name: "영문 원문 (Confluence)", url: "https://centric8.atlassian.net/wiki/x/ogF2qgE"}],
       files: [
         {name: "SMB 8.1.1 릴리즈 노트 (한국어)", file: "files/Centric_SMB_8.1.1_Release_Notes_KR.pdf", size: "137 KB"}
       ]
@@ -22,6 +25,12 @@ const PRODUCTS = [
   {
     id: "plmc", name: "PLM Connect", full: "Centric PLM Connect (PLMC)",
     releases: [{
+      version: "9.0", pending: true, date: "", kind: "상세 노트 준비 중",
+      summary: "PLMC 9.0 기능 소개 자료(Brown Bag Session)와 문서 작업 현황은 아래 Confluence 원문에서 확인할 수 있습니다. 한국어 릴리즈 노트는 준비되는 대로 이 카드에 추가됩니다.",
+      highlights: [],
+      links: [{name: "9.0 기능 소개 (Confluence)", url: "https://centric8.atlassian.net/wiki/x/A4RYbwE"}],
+      files: []
+    }, {
       version: "8.1.1", date: "2026-12", kind: "유지보수 릴리즈",
       summary: "Adobe Connect 체크인, 아트보드, Image Intents, Copy Style 관련 버그 7건을 수정했습니다. PLMC 8.0 이상 Adobe Connect 사용 환경, 특히 Copy 관련 기능 사용 환경은 업그레이드를 권장합니다.",
       highlights: [

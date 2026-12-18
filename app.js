@@ -3,6 +3,7 @@ const tabs=document.getElementById('tabs'), view=document.getElementById('view')
 function card(r,latest){
   const body=`<p class="summary">${esc(r.summary)}</p>
    ${r.highlights.length?`<ul class="hl">${r.highlights.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}
+   ${(r.details||[]).map(d=>`<details class="more"><summary>${esc(d.title)} (${d.items.length})</summary><ul>${d.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></details>`).join('')}
    ${r.note?`<p class="note">${esc(r.note)}</p>`:''}
    <ul class="files">${(r.links||[]).map(l=>`<li><div>${esc(l.name)}</div><a class="btn ghost" href="${esc(l.url)}" target="_blank" rel="noopener">열기</a></li>`).join('')}${r.files.map(f=>`<li><div>${esc(f.name)} <span class="size">${esc(f.size||'')}</span></div><a class="btn" href="${esc(f.file)}" target="_blank" rel="noopener">${/\.pdf$/i.test(f.file)?'PDF 보기':'다운로드'}</a></li>`).join('')}</ul>`;
   const meta=[r.date,r.kind].filter(Boolean).map(esc).join(' · ');

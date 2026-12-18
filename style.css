@@ -45,3 +45,6 @@ details.item summary{cursor:pointer;padding:2px 0}
 .item:last-child{border:1px solid var(--corn)}
 .hl{margin:10px 0}
 .hl li{margin:4px 0}
+details.more{margin:10px 0;border:1px solid var(--corn);border-radius:8px;padding:8px 14px}
+details.more summary{cursor:pointer;font-weight:600;color:var(--dark)}
+details.more li{margin:6px 0;font-size:.92rem}

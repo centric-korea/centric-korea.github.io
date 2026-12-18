@@ -67,7 +67,9 @@ const PRODUCTS = [
         {name: "영문 원문 (Confluence)", url: "https://centric8.atlassian.net/wiki/spaces/CSGS/pages/7696091328"},
         {name: "릴리즈 공지 (SharePoint)", url: "https://centricsoftware.sharepoint.com/sites/PLMCTeam/SitePages/PLM-Connect-9.1.0-Released---Proofing-And-More-For-Adobe-Connect.aspx"}
       ],
-      files: []
+      files: [
+        {name: "PLMC 9.1 릴리즈 노트 (한국어)", file: "files/Centric_PLMC_9.1_Release_Notes_KR.pdf", size: "91 KB"}
+      ]
     }, {
       version: "9.0", pending: true, date: "", kind: "상세 노트 준비 중",
       summary: "PLMC 9.0 기능 소개 자료(Brown Bag Session)와 문서 작업 현황은 아래 Confluence 원문에서 확인할 수 있습니다. 한국어 릴리즈 노트는 준비되는 대로 이 카드에 추가됩니다.",

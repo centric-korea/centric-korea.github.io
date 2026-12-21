@@ -1,5 +1,7 @@
 // 릴리즈 정보는 이 파일만 수정하면 됩니다. 최신 버전을 배열 맨 앞에 추가하세요.
 // files: PDF는 files/ 폴더에 넣고 경로를 적습니다. 큰 설치 파일은 SharePoint 등의 링크를 적습니다.
+// compatibility: 제품 탭의 "호환성 매트릭스"에 표시되는 표입니다. cells의 true는 ✅(지원), false는 ❌(미지원).
+//   열(columns)은 PLM Connect 버전, 행(rows)은 대상 제품·운영체제 버전입니다. 행에 note가 하나라도 있으면 "비고" 열이 생깁니다.
 const PRODUCTS = [
   {
     id: "smb", name: "SMB", full: "Centric PLM SMB",
@@ -24,6 +26,120 @@ const PRODUCTS = [
     id: "plmc", name: "PLM Connect", full: "Centric PLM Connect (PLMC)",
     // folder: 제품 탭 상단에 표시되는 SharePoint 폴더 버튼 (없으면 버튼 숨김)
     folder: {name: "설치 파일·문서 폴더 (SharePoint)", url: "https://centricsoftware.sharepoint.com/:f:/s/CentricProductDelivery/cgqkFVBzr1PeRqwO-IlnR98hEgUDkvfrmkRkHYpBysaYV5GvwA"},
+    // 호환성 매트릭스 원문: Confluence CSGS 페이지 7697435120 (2026-12-19 게시)
+    compatibility: {
+      updated: "2026-12-19",
+      source: {name: "PLMC 호환성 매트릭스 원문 (Confluence)", url: "https://centric8.atlassian.net/wiki/spaces/CSGS/pages/7697435120"},
+      note: "Clo-Vise Centric PLM Connector 관련 지원은 Clo사에 직접 문의해야 합니다.",
+      categories: [
+        {
+          id: "cplm", name: "Centric PLM",
+          tables: [{
+            rowHeader: "Centric PLM",
+            columns: ["7.9.0.1147", "7.9.0.1148", "8.0.0.1120", "8.1.0.1056", "8.1.1.1009", "9.0.0.1224", "9.1.0.1196"],
+            rows: [
+              {label: "7.8",  cells: [true,  true,  false, false, false, false, false]},
+              {label: "7.9",  cells: [true,  true,  true,  true,  true,  false, false]},
+              {label: "7.10", cells: [true,  true,  true,  true,  true,  true,  false]},
+              {label: "8.0",  cells: [true,  true,  true,  true,  true,  true,  true ]},
+              {label: "8.1",  cells: [false, true,  true,  true,  true,  true,  true ]},
+              {label: "8.2",  cells: [false, false, false, false, true,  true,  true ]},
+              {label: "8.3",  cells: [false, false, false, false, false, false, true ]}
+            ],
+            notes: ["C8 7.5 등 구버전(PLMC 7.3~7.7)은 PLMC 7.5.0.1212(Illustrator 2024 v28까지)만 지원하며, 상세 내용은 Confluence 상위 매트릭스를 참고하세요."]
+          }]
+        },
+        {
+          id: "illustrator", name: "Adobe Illustrator",
+          tables: [{
+            rowHeader: "Adobe Illustrator",
+            columns: ["7.9.0.1147", "7.9.0.1148", "8.0.0.1120", "8.1.0.1056 / 8.1.1.1009", "9.0.0.1224", "9.1.0.1196"],
+            rows: [
+              {label: "2023 (27.2 이상)", cells: [true,  false, false, false, false, false], note: ""},
+              {label: "2024 (28)",        cells: [true,  true,  true,  true,  false, false], note: ""},
+              {label: "2025 (29)",        cells: [true,  true,  true,  true,  true,  true ], note: "29.7 이상만 지원"},
+              {label: "2026 (30)",        cells: [false, true,  true,  true,  true,  true ], note: ""},
+              {label: "2027 (31)",        cells: [false, false, false, false, false, true ], note: ""}
+            ]
+          }]
+        },
+        {
+          id: "os", name: "OS",
+          tables: [{
+            rowHeader: "OS (운영체제)",
+            columns: ["7.9.0.1147", "7.9.0.1148", "8.0.0.1120", "8.1.0.1056 / 8.1.1.1009", "9.0.0.1224", "9.1.0.1196"],
+            rows: [
+              {label: "Mac OS 13 (Ventura)",     cells: [false, false, false, false, false, false]},
+              {label: "Mac OS 14 (Sonoma)",      cells: [true,  true,  true,  false, false, false]},
+              {label: "Mac OS 15 (Sequoia)",     cells: [true,  true,  true,  true,  true,  true ]},
+              {label: "Mac OS 26 (Tahoe)",       cells: [true,  true,  true,  true,  true,  true ]},
+              {label: "Mac OS 27 (Golden Gate)", cells: [false, false, false, false, true,  true ]},
+              {label: "Windows 10 (64 bit)",     cells: [true,  true,  true,  true,  true,  false]},
+              {label: "Windows 11 (64 bit)",     cells: [true,  true,  true,  true,  true,  true ]}
+            ],
+            notes: ["PLM Connect는 모든 ARM64 칩셋(Apple Silicon)을 지원하며, PLMC 9.1.0부터 Mac용 별도 ARM64 설치 파일을 제공합니다."]
+          }]
+        },
+        {
+          id: "browzwear", name: "Browzwear",
+          tables: [{
+            rowHeader: "Browzwear VStitcher / Lotta",
+            columns: ["7.9.0.1147", "7.9.0.1148", "8.0.0.1120", "8.1.0.1056 / 8.1.1.1009", "9.0.0.1224", "9.1.0.1196"],
+            rows: [
+              {label: "2024.2",   cells: [true,  true,  false, false, false, false]},
+              {label: "2024.3",   cells: [true,  true,  true,  true,  false, false]},
+              {label: "2025.1.1", cells: [true,  true,  true,  true,  false, false]},
+              {label: "2025.2",   cells: [true,  true,  true,  true,  false, false]},
+              {label: "2025.3",   cells: [false, false, true,  true,  true,  false]},
+              {label: "2026.1",   cells: [false, false, false, true,  true,  true ]},
+              {label: "2026.2",   cells: [false, false, false, false, true,  true ]},
+              {label: "2026.3",   cells: [false, false, false, false, false, true ]}
+            ]
+          }]
+        },
+        {
+          id: "solidworks", name: "SOLIDWORKS · PDM",
+          tables: [
+            {
+              title: "SOLIDWORKS",
+              rowHeader: "SOLIDWORKS",
+              columns: ["7.9.0.1147", "7.9.0.1148", "8.0.0.1120", "8.1.0.1056 / 8.1.1.1009", "9.0.0.1224", "9.1.0.1196"],
+              rows: [
+                {label: "2023 SP1", cells: [true,  true,  false, false, false, false]},
+                {label: "2023 SP4", cells: [true,  true,  false, false, false, false]},
+                {label: "2024",     cells: [true,  true,  true,  true,  false, false]},
+                {label: "2025",     cells: [true,  true,  true,  true,  true,  true ]},
+                {label: "2026",     cells: [false, false, true,  true,  true,  true ]},
+                {label: "2027",     cells: [false, false, false, false, false, true ]}
+              ]
+            },
+            {
+              title: "SOLIDWORKS PDM",
+              rowHeader: "SOLIDWORKS PDM",
+              columns: ["7.9.0.1147", "7.9.0.1148", "8.0.0.1120", "8.1.0.1056 / 8.1.1.1009", "9.0.0.1224", "9.1.0.1196"],
+              rows: [
+                {label: "2023 SP4 ~ 2025", cells: [false, false, false, false, false, false], note: "PLMC 9.0.0 이하에서는 PDMC 미지원"},
+                {label: "2026",            cells: [false, false, false, false, false, true ], note: ""},
+                {label: "2027",            cells: [false, false, false, false, false, false], note: ""}
+              ]
+            }
+          ]
+        },
+        {
+          id: "rhino", name: "Rhino",
+          tables: [{
+            rowHeader: "Rhinoceros",
+            columns: ["7.9.0.1147", "7.9.0.1148", "8.0.0.1120", "8.1.0.1056 / 8.1.1.1009", "9.0.0.1224", "9.1.0.1196"],
+            rows: [
+              {label: "Rhino 7.21", cells: [false, false, false, false, false, false], note: "Rhino Connect는 PLMC 8.0.0까지 Windows만 지원"},
+              {label: "Rhino 7.34", cells: [false, false, false, false, false, false], note: ""},
+              {label: "Rhino 7.38", cells: [true,  true,  true,  true,  true,  true ], note: ""},
+              {label: "Rhino 8",    cells: [true,  true,  true,  true,  true,  true ], note: "PLMC 8.1.0 이상은 Windows 10/11 및 Mac OS 15 이상 지원"}
+            ]
+          }]
+        }
+      ]
+    },
     releases: [{
       version: "9.1", date: "2026-12", kind: "기능 릴리즈",
       summary: "Proofing 지원이 추가되었고, ICad Workspace Connect 오류 로그, macOS ARM64 설치 프로그램, 신규 플랫폼 지원이 포함된 릴리즈입니다.",

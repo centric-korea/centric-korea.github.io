@@ -64,7 +64,8 @@ const PRODUCTS = [
         ]}
       ],
       links: [
-        {name: "영문 원문 (Confluence)", url: "https://centric8.atlassian.net/wiki/spaces/CSGS/pages/7696091328"},
+        {name: "영문 Release Notes (Confluence)", url: "https://centric8.atlassian.net/wiki/spaces/CSGS/pages/7695597634"},
+        {name: "영문 Release Summary (Confluence)", url: "https://centric8.atlassian.net/wiki/spaces/CSGS/pages/7696091328"},
         {name: "릴리즈 공지 (SharePoint)", url: "https://centricsoftware.sharepoint.com/sites/PLMCTeam/SitePages/PLM-Connect-9.1.0-Released---Proofing-And-More-For-Adobe-Connect.aspx"}
       ],
       files: [
